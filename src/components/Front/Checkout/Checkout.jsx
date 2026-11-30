@@ -89,7 +89,7 @@ const CheckoutSection = () => {
     //             if (!tempId) {
     //                 throw new Error('Temporary ID not found.');  
     //             }
-    //             const response = await fetch('https://sagmetic.site/2023/laravel/kempsey/public/api/get-cart?temp_id='+tempId, {
+    //             const response = await fetch('https://sagmetic.tech/2023/laravel/kempsey/public/api/get-cart?temp_id='+tempId, {
     //                 method: 'GET',
     //                 headers: {
     //                     'Content-Type': 'application/json',

@@ -1,4 +1,5 @@
-import axios from 'axios';
+import apiClient from '../utils/apiClient';
+import { API_ENDPOINTS } from '../utils/apiEndpoints';
 import { toast } from 'react-toastify';
 
 export const login = async (email, password) => {
@@ -6,7 +7,7 @@ export const login = async (email, password) => {
     const tempId = localStorage.getItem('user_temp_id') || '';
 
     try {
-        const response = await axios.post('https://sagmetic.site/2023/laravel/kempsey/public/api/login', {
+        const response = await apiClient.post(API_ENDPOINTS.AUTH.LOGIN, {
             email,
             password,
             tempId

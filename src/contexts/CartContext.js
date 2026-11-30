@@ -1,5 +1,6 @@
 import { createContext, useState, useEffect } from 'react';
-import axios from 'axios';
+import apiClient from '../utils/apiClient';
+import { API_ENDPOINTS } from '../utils/apiEndpoints';
 
 const CartContext = createContext();
 
@@ -11,17 +12,16 @@ const CartProvider = ({ children }) => {
     const form = new FormData();
     form.append('tempId', tempId);
     try {
-        const response = await axios.get('https://sagmetic.site/2023/laravel/kempsey/public/api/cart/count', {
-            form
-        }, {
+        const response = await apiClient.get(API_ENDPOINTS.CARTS.COUNT, {
+            form,
             headers: {
                 'Content-Type': 'application/json'
             }
         });
 
-    //   const response = await axios.post('/api/cart/count', form);
-    console.log(response);
-    //   setCartCount(response.data.count);
+        // const response = await apiClient.post('/cart/count', form);
+        console.log(response);
+        // setCartCount(response.data.count);
     } catch (error) {
       console.error('Error fetching cart count:', error);
     }
@@ -38,4 +38,4 @@ const CartProvider = ({ children }) => {
   );
 };
 
-export { CartProvider, CartContext };
+export { CartContext, CartProvider };

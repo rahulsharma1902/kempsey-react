@@ -33,6 +33,8 @@ import Checkout from './pages/Checkout';
 import {CategoryProvider} from './contexts/CategoryContext';
 import {HomeContentProvider} from './contexts/HomeContentContext';
 import {AboutContentProvider} from './contexts/AboutContentContext';
+import { fetchData } from './utils/apiClient';
+import { API_ENDPOINTS } from './utils/apiEndpoints';
 import {ServiceContentProvider} from './contexts/WorkshopContext';
 import {StoreFrontProvider} from './contexts/StoreFrontContext';
 import {ProductProvider} from './contexts/ShopContext';
@@ -47,8 +49,7 @@ function App() {
   useEffect(() => {
     const fetchTempId = async () => {
       try {
-        const response = await fetch('https://sagmetic.site/2023/laravel/kempsey/public/api/generate-temp-id');
-        const result = await response.json();
+        const result = await fetchData(API_ENDPOINTS.AUTH.GENERATE_TEMP_ID);
         const newTempId = result.temp_id;
         setTempId(newTempId);
         localStorage.setItem('user_temp_id', newTempId);

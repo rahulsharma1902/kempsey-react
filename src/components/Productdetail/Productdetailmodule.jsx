@@ -18,7 +18,7 @@ const Productdetailmodule = (data) => {
     // useEffect(() => {
     //     const fetchTempId = async () => {
     //         try {
-    //             const response = await fetch('https://sagmetic.site/2023/laravel/kempsey/public/api/generate-temp-id');
+    //             const response = await fetch('https://sagmetic.tech/2023/laravel/kempsey/public/api/generate-temp-id');
     //             const result = await response.json();
     //             const newTempId = result.temp_id;
     //             setTempId(newTempId);
