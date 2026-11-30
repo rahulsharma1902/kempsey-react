@@ -1,6 +1,7 @@
 import React, { createContext, useState } from 'react';
-import axios from 'axios';
-import {  toast } from 'react-toastify';
+import apiClient from '../utils/apiClient';
+import { API_ENDPOINTS } from '../utils/apiEndpoints';
+import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 export const AuthContext = createContext();
@@ -18,9 +19,7 @@ export const AuthProvider = ({ children }) => {
 
     const logout = async () => {
         try {
-            await axios.post('https://sagmetic.site/2023/laravel/kempsey/public/api/logout', {}, {
-                headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
-            });
+            await apiClient.post(API_ENDPOINTS.AUTH.LOGOUT, {});
             setUser(null);
             localStorage.removeItem('token');
             localStorage.removeItem('user');
@@ -34,11 +33,12 @@ export const AuthProvider = ({ children }) => {
     };
     const register = async (data) => {
         try {
-            const response = await axios.post('https://sagmetic.site/2023/laravel/kempsey/public/api/register', data, {
+            const response = await apiClient.post(API_ENDPOINTS.AUTH.REGISTER, data, {
                 headers: { 'Content-Type': 'application/json' }
             });
             const userData = response.data;
             toast.success(response.data.message);
+            return userData;
         } catch (error) {
             console.error(error);
             throw new Error(error.response?.data?.message || 'Registration failed');

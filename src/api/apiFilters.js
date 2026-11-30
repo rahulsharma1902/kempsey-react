@@ -1,59 +1,10 @@
-import axios from 'axios';
-import { toast } from 'react-toastify';
+import { fetchData, postData } from '../utils/apiClient';
+import { API_ENDPOINTS } from '../utils/apiEndpoints';
 
-const API_URL = 'https://sagmetic.site/2023/laravel/kempsey/public/api';
+export const Filters = () => fetchData(API_ENDPOINTS.FILTERS.ALL);
+export const getFilterById = (id) => fetchData(API_ENDPOINTS.FILTERS.GET_BY_ID(id));
+export const getFilterByCategory = (slug) => fetchData(API_ENDPOINTS.FILTERS.GET_BY_CATEGORY(slug));
 
-const fetchData = async (endpoint) => {
-    try {
-        const token = localStorage.getItem('token');
-        const response = await axios.get(`${API_URL}/${endpoint}`, {
-            headers: {
-                'Authorization': `Bearer ${token}`,
-            }
-        });
-        return response.data;
-    } catch (error) {
-        console.log(error);
-        const errorMessage = error.response?.data?.message || 'Failed to fetch data.';
-        // toast.error(errorMessage);
-        throw new Error(errorMessage);
-    }
-};
-
-
-export const Filters = () => fetchData('filters');
-
-export const getFilterById = (id) => fetchData(`get-filter/${id}`);
-export const getFilterByCategory = (slug) => fetchData(`get-filter-by-categroy/${slug}`);
-
-
-
-
-const postData = async (endpoint, formData, isMultipart = false) => {
-    try {
-        const token = localStorage.getItem('token');
-        const headers = {
-            'Authorization': `Bearer ${token}`,
-        };
-        if (isMultipart) {
-            headers['Content-Type'] = 'multipart/form-data';
-        }
-        const response = await axios.post(`${API_URL}/${endpoint}`, formData, {
-            headers
-        });
-        return response.data;
-    } catch (error) {
-        console.log(error);
-        const errorMessage = error.response?.data?.message || 'Failed to perform action.';
-        // toast.error(errorMessage);
-        throw new Error(errorMessage);
-    }
-};
-
-
-
-export const addFilter = (formData) => postData('filter/add', formData, true);
-
-export const updateFilter = (formData) => postData('filter/update', formData, true);
-
-export const removeFilter = (id) => postData(`filter/remove/${id}`, {});
+export const addFilter = (formData) => postData(API_ENDPOINTS.FILTERS.ADD, formData, true);
+export const updateFilter = (formData) => postData(API_ENDPOINTS.FILTERS.UPDATE, formData, true);
+export const removeFilter = (id) => postData(API_ENDPOINTS.FILTERS.REMOVE(id), {});

@@ -1,119 +1,35 @@
-import axios from 'axios';
-import { toast } from 'react-toastify';
+import { fetchData, postData } from '../utils/apiClient';
+import { API_ENDPOINTS } from '../utils/apiEndpoints';
 
-const API_URL = 'https://sagmetic.site/2023/laravel/kempsey/public/api';
+export const homecontent = () => fetchData(API_ENDPOINTS.STOREFRONT.HOME_CONTENT);
+export const aboutuscontent = () => fetchData(API_ENDPOINTS.STOREFRONT.ABOUT_US_CONTENT);
+export const sitecontent = () => fetchData(API_ENDPOINTS.STOREFRONT.SITE_CONTENT);
+export const customerservicecontent = () => fetchData(API_ENDPOINTS.STOREFRONT.CUSTOMER_SERVICE_CONTENT);
+export const workshopcontent = () => fetchData(API_ENDPOINTS.STOREFRONT.WORKSHOP_CONTENT);
+export const contactuscontent = () => fetchData(API_ENDPOINTS.STOREFRONT.CONTACT_US_CONTENT);
 
-const fetchData = async (endpoint) => {
-    try {
-        const token = localStorage.getItem('token');
-        const response = await axios.get(`${API_URL}/${endpoint}`, {
-            headers: {
-                'Authorization': `Bearer ${token}`,
-            }
-        });
-        // console.log(response.data);
-        return response.data;
-    } catch (error) {
-        console.log(error);
-        const errorMessage = error.response?.data?.message || 'Failed to fetch data.';
-        // toast.error(errorMessage);
-        throw new Error(errorMessage);
-    }
-};
+export const getProductById = (id) => fetchData(API_ENDPOINTS.PRODUCTS.GET_BY_ID(id));
+export const products = () => fetchData(API_ENDPOINTS.PRODUCTS.ALL);
 
+export const faqcontent = () => fetchData(API_ENDPOINTS.STOREFRONT.FAQ_CONTENT);
+export const Faqcategories = () => fetchData(API_ENDPOINTS.STOREFRONT.FAQ_CATEGORIES);  
+export const getfaqcategoryId = (id) => fetchData(API_ENDPOINTS.STOREFRONT.GET_FAQ_CATEGORY_BY_ID(id));
+export const Faqs = () => fetchData(API_ENDPOINTS.STOREFRONT.FAQS);
+export const getfaqId = (id) => fetchData(API_ENDPOINTS.STOREFRONT.GET_FAQ_BY_ID(id));
 
-export const homecontent = () => fetchData('home-content');
-export const aboutuscontent = () => fetchData('about-us-content');
-export const sitecontent = () => fetchData('site-content');
-export const customerservicecontent = () => fetchData('customer-service-content');
-export const workshopcontent = () => fetchData('workshop-content');
-export const contactuscontent = () => fetchData('contact-us-content');
+export const removeFaq = (id) => postData(API_ENDPOINTS.STOREFRONT.REMOVE_FAQ(id), {});
+export const removeFaqCategory = (id) => postData(API_ENDPOINTS.STOREFRONT.REMOVE_FAQ_CATEGORY(id), {});
 
-export const getProductById = (id) => fetchData(`get-product/${id}`);
-export const products = () => fetchData(`products`);
+export const addHomeContent = (formData) => postData(API_ENDPOINTS.STOREFRONT.ADD_HOME_CONTENT, formData, true);
+export const addAboutUsContent = (formData) => postData(API_ENDPOINTS.STOREFRONT.ADD_ABOUT_US_CONTENT, formData, true);
+export const addStoreContent = (formData) => postData(API_ENDPOINTS.STOREFRONT.ADD_STORE_CONTENT, formData, true);
+export const addcustomerservicecontent = (formData) => postData(API_ENDPOINTS.STOREFRONT.ADD_CUSTOMER_SERVICE_CONTENT, formData, true);
+export const addfaqcontent = (formData) => postData(API_ENDPOINTS.STOREFRONT.ADD_FAQ_CONTENT, formData, true);
+export const addworkshopcontent = (formData) => postData(API_ENDPOINTS.STOREFRONT.ADD_WORKSHOP_CONTENT, formData, true);
+export const addcontactuscontent = (formData) => postData(API_ENDPOINTS.STOREFRONT.ADD_CONTACT_US_CONTENT, formData, true);
 
-export const faqcontent = () => fetchData('faq-content');
-export const Faqcategories = () => fetchData('faq-categories');  
-export const getfaqcategoryId = (id) => fetchData(`get-faq-category/${id}`);
-export const Faqs = () => fetchData('faqs');
-export const getfaqId = (id) => fetchData(`get-faq/${id}`);
+export const addfaqcategory = (formData) => postData(API_ENDPOINTS.STOREFRONT.ADD_FAQ_CATEGORY, formData, true);
+export const addfaq = (formData) => postData(API_ENDPOINTS.STOREFRONT.ADD_FAQ, formData, true);
 
-
-export const removeFaq = async (id) => {
-    try {
-        const token = localStorage.getItem('token');
-        const response = await axios.post(`${API_URL}/faq/remove/${id}`, {},
-            {
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                }
-            }
-        );
-        console.log(response);
-        return response.data;
-    } catch (error) {
-        console.log(error);
-        const errorMessage = error.response?.data?.message || 'Failed to remove category.';
-        // toast.error(errorMessage);
-        throw new Error(errorMessage);
-    }
-};
-
-export const removeFaqCategory = async (id) => {
-    try {
-        const token = localStorage.getItem('token');
-        const response = await axios.post(`${API_URL}/faq-category/remove/${id}`, {},
-            {
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                }
-            }
-        );
-        console.log(response);
-        return response.data;
-    } catch (error) {
-        console.log(error);
-        const errorMessage = error.response?.data?.message || 'Failed to remove category.';
-        // toast.error(errorMessage);
-        throw new Error(errorMessage);
-    }
-};
-
-
-const postData = async (endpoint, formData, isMultipart = false) => {
-    try {
-        const token = localStorage.getItem('token');
-        const headers = {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'multipart/form-data',
-        };
-        if (isMultipart) {
-            headers['Content-Type'] = 'multipart/form-data';
-        }
-        const response = await axios.post(`${API_URL}/${endpoint}`, formData, {
-            headers
-        });
-        console.log(response);
-        return response.data;
-    } catch (error) {
-        console.log(error);
-        const errorMessage = error.response?.data?.message || 'Failed to perform action.';
-        // toast.error(errorMessage);
-        throw new Error(errorMessage);
-    }
-};
-
-
-export const addHomeContent = (formData) => postData('home-content/add', formData, true);
-export const addAboutUsContent = (formData) => postData('about-us-content/add', formData, true);
-export const addStoreContent = (formData) => postData('store-content/add', formData, true);
-export const addcustomerservicecontent = (formData) => postData('customer-service-content/add', formData, true);
-export const addfaqcontent = (formData) => postData('faq-content/add', formData, true);
-export const addworkshopcontent = (formData) => postData('workshop-content/add', formData, true);
-export const addcontactuscontent = (formData) => postData('contact-us-content/add', formData, true);
-
-export const addfaqcategory = (formData) => postData('faq-category/add', formData, true);
-export const addfaq = (formData) => postData('faq/add', formData, true);
-
-export const updateProduct = (formData) => postData('product/update', formData, true);
-export const removeProduct = (id) => postData(`product/remove/${id}`, {});
+export const updateProduct = (formData) => postData(API_ENDPOINTS.PRODUCTS.UPDATE, formData, true);
+export const removeProduct = (id) => postData(API_ENDPOINTS.PRODUCTS.REMOVE(id), {});

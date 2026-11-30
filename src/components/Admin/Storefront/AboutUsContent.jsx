@@ -50,17 +50,17 @@ const HomeContentAdd = () => {
         //     {
         //         title: 'Widest Range',
         //         text: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the',
-        //         image: 'https://sagmetic.site/2023/laravel/kempsey/public/about_images/about_us_shop_details1.svg',
+        //         image: 'https://sagmetic.tech/2023/laravel/kempsey/public/about_images/about_us_shop_details1.svg',
         //     },
         //     {
         //         title: 'Lowest Prices',
         //         text: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the',
-        //         image: 'https://sagmetic.site/2023/laravel/kempsey/public/about_images/about_us_shop_details2.svg',
+        //         image: 'https://sagmetic.tech/2023/laravel/kempsey/public/about_images/about_us_shop_details2.svg',
         //     },
         //     {
         //         title: 'Customer Service',
         //         text: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the',
-        //         image: 'https://sagmetic.site/2023/laravel/kempsey/public/about_images/about_us_shop_details3.svg',
+        //         image: 'https://sagmetic.tech/2023/laravel/kempsey/public/about_images/about_us_shop_details3.svg',
         //     },
         // ],
         about_us_bottom_title: '',
